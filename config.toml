@@ -1,0 +1,48 @@
+baseURL = "https://chemica-inc.com/"
+locale = "en-us"
+title = "Chemica Inc. | Fine Chemicals Manufacturer"
+
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  description = "Chemica Inc. is a full-service research and development organic chemistry laboratory and production facility with over 50 years of experience in fine chemical manufacturing."
+  founded = "1982"
+
+  # Contact information
+  address = "316 W 130 Street, Los Angeles, CA 90061"
+  phone = "310-532-7531"
+  email = "chemicainc@sbcglobal.net"
+  business_hours = "M-F 0600 to 1400, visitations by appointment only"
+
+  # Contact form.
+  # Default "php" posts to /contact.php (works on any hosting with PHP,
+  # e.g. the LiteSpeed/cPanel shared hosting chemica-inc.com currently uses).
+  # To use a hosted form service instead, set form_provider to
+  # "formspree" and form_endpoint to your Formspree form URL, or
+  # "web3forms" with your Web3Forms access key as the endpoint.
+  form_provider = "php"
+  form_endpoint = "/contact.php"
+  formspree_endpoint = ""   # e.g. https://formspree.io/f/xxxxxxxx
+  web3forms_key = ""        # e.g. 1a2b3c4d-....
+
+[menus]
+  [[menus.main]]
+    name = "Home"
+    url = "/"
+    weight = 1
+
+  [[menus.main]]
+    name = "About"
+    url = "/about/"
+    weight = 2
+
+  [[menus.main]]
+    name = "Services"
+    url = "/services/"
+    weight = 3
+
+  [[menus.main]]
+    name = "Contact"
+    url = "/contact/"
+    weight = 4

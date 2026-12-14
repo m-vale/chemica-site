@@ -1,0 +1,54 @@
+{{- /* Contact form. Provider is chosen in config.toml:
+       form_provider = "php"        -> posts to form_endpoint (static/contact.php), works on
+                                       any shared hosting with PHP + mail() (current setup)
+       form_provider = "formspree"  -> posts to formspree_endpoint
+       form_provider = "web3forms"  -> posts to Web3Forms with web3forms_key */ -}}
+{{- $provider := .Site.Params.form_provider | default "php" -}}
+{{- $action := "" -}}
+{{- if eq $provider "formspree" -}}
+  {{- $action = .Site.Params.formspree_endpoint -}}
+{{- else if eq $provider "web3forms" -}}
+  {{- $action = "https://api.web3forms.com/submit" -}}
+{{- else -}}
+  {{- $action = .Site.Params.form_endpoint | default "/contact.php" -}}
+{{- end -}}
+<form class="contact-form" action="{{ $action }}" method="POST">
+  {{- if eq $provider "web3forms" }}
+  <input type="hidden" name="access_key" value="{{ .Site.Params.web3forms_key }}">
+  <input type="hidden" name="subject" value="New inquiry from {{ .Site.Title }} website">
+  <input type="hidden" name="redirect" value="{{ .Site.BaseURL }}contact/?status=success">
+  {{- else if eq $provider "formspree" }}
+  <input type="hidden" name="_subject" value="New inquiry from {{ .Site.Title }} website">
+  <input type="hidden" name="_next" value="{{ .Site.BaseURL }}contact/?status=success">
+  {{- end }}
+  <div class="form-row">
+    <div class="form-group">
+      <label for="cf-name">Name <span class="required">*</span></label>
+      <input type="text" id="cf-name" name="name" required maxlength="100" autocomplete="name">
+    </div>
+    <div class="form-group">
+      <label for="cf-email">Email <span class="required">*</span></label>
+      <input type="email" id="cf-email" name="email" required maxlength="150" autocomplete="email">
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="form-group">
+      <label for="cf-phone">Phone</label>
+      <input type="tel" id="cf-phone" name="phone" maxlength="50" autocomplete="tel">
+    </div>
+    <div class="form-group">
+      <label for="cf-company">Company</label>
+      <input type="text" id="cf-company" name="company" maxlength="150" autocomplete="organization">
+    </div>
+  </div>
+  <div class="form-group">
+    <label for="cf-message">Message <span class="required">*</span></label>
+    <textarea id="cf-message" name="message" rows="6" required maxlength="5000"></textarea>
+  </div>
+  {{- /* Honeypot bot trap: humans never see or fill this field */}}
+  <div class="hp-field" aria-hidden="true">
+    <label for="cf-website">Leave this field empty</label>
+    <input type="text" id="cf-website" name="website" tabindex="-1" autocomplete="off">
+  </div>
+  <button type="submit" class="btn btn-primary">Send Message</button>
+</form>
