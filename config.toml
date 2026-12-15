@@ -8,9 +8,15 @@ disableKinds = ["taxonomy", "term"]
 [params]
   description = "Chemica Inc. is a full-service research and development organic chemistry laboratory and production facility with over 50 years of experience in fine chemical manufacturing."
   founded = "1982"
+  brand = "Chemica Inc."
 
   # Contact information
   address = "316 W 130 Street, Los Angeles, CA 90061"
+  # Structured address parts (used for JSON-LD schema markup)
+  address_street = "316 W 130 Street"
+  address_locality = "Los Angeles"
+  address_region = "CA"
+  address_postal = "90061"
   phone = "310-532-7531"
   email = "chemicainc@sbcglobal.net"
   business_hours = "M-F 0600 to 1400, visitations by appointment only"

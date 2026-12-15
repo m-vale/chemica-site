@@ -2,22 +2,34 @@
 (function () {
   'use strict';
 
+  // Sticky header shadow
+  var header = document.getElementById('site-header');
+  function onScroll() {
+    if (header) header.classList.toggle('scrolled', window.scrollY > 8);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
   // Mobile navigation toggle
   var toggle = document.getElementById('mobile-menu');
-  var menu = document.querySelector('.nav-menu');
+  var menu = document.getElementById('nav-menu');
   if (toggle && menu) {
+    function setMenu(open) {
+      menu.classList.toggle('active', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
     toggle.addEventListener('click', function () {
-      menu.classList.toggle('active');
-      toggle.setAttribute(
-        'aria-expanded',
-        menu.classList.contains('active') ? 'true' : 'false'
-      );
+      setMenu(!menu.classList.contains('active'));
     });
     // Close the menu after picking a link (mobile)
     menu.addEventListener('click', function (e) {
-      if (e.target && e.target.tagName === 'A') {
-        menu.classList.remove('active');
-        toggle.setAttribute('aria-expanded', 'false');
+      if (e.target && e.target.tagName === 'A') setMenu(false);
+    });
+    // Close on Escape, return focus to the toggle
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menu.classList.contains('active')) {
+        setMenu(false);
+        toggle.focus();
       }
     });
   }

@@ -1,0 +1,8 @@
+# Hugo build output and caches — never commit these
+public/
+resources/_gen/
+.hugo_build.lock
+hugo_stats.json
+
+# Optional tooling
+node_modules/

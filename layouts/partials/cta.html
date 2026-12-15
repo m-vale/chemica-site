@@ -1,0 +1,11 @@
+{{- /* CTA band. Override copy per page via front matter:
+       cta: { heading: "...", text: "...", button: "..." }
+       Set `cta: false` in front matter to omit the band entirely. */ -}}
+{{- $cta := .Params.cta -}}
+<section class="cta-band">
+    <div class="container cta-inner">
+        <h2>{{ with $cta }}{{ .heading | default "Ready to discuss your project?" }}{{ else }}Ready to discuss your project?{{ end }}</h2>
+        <p>{{ with $cta }}{{ .text | default "From literature research to multi-ton production, we help you take chemistry from inception into manufacturing." }}{{ else }}From literature research to multi-ton production, we help you take chemistry from inception into manufacturing.{{ end }}</p>
+        <a class="btn btn-gold" href="/contact/">{{ with $cta }}{{ .button | default "Contact Us" }}{{ else }}Contact Us{{ end }}</a>
+    </div>
+</section>
