@@ -22,15 +22,15 @@ disableKinds = ["taxonomy", "term"]
   business_hours = "M-F 0600 to 1400, visitations by appointment only"
 
   # Contact form.
-  # Default "php" posts to /contact.php (works on any hosting with PHP,
-  # e.g. the LiteSpeed/cPanel shared hosting chemica-inc.com currently uses).
-  # To use a hosted form service instead, set form_provider to
-  # "formspree" and form_endpoint to your Formspree form URL, or
-  # "web3forms" with your Web3Forms access key as the endpoint.
-  form_provider = "php"
+  # The site deploys to GitHub Pages (static-only, no PHP), so the form
+  # must use a hosted service. "web3forms" is active: submissions are
+  # emailed to the address the access key was signed up with
+  # (chemicainc@sbcglobal.net). "php" (static/contact.php) only works on
+  # PHP-capable hosting; "formspree" needs formspree_endpoint.
+  form_provider = "web3forms"
   form_endpoint = "/contact.php"
   formspree_endpoint = ""   # e.g. https://formspree.io/f/xxxxxxxx
-  web3forms_key = ""        # e.g. 1a2b3c4d-....
+  web3forms_key = "da3bdcb7-0d12-4945-99cd-f722c49879a9"
 
 [menus]
   [[menus.main]]

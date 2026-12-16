@@ -45,10 +45,12 @@
     <label for="cf-message">Message <span class="required">*</span></label>
     <textarea id="cf-message" name="message" rows="6" required maxlength="5000"></textarea>
   </div>
-  {{- /* Honeypot bot trap: humans never see or fill this field */}}
+  {{- /* Honeypot bot trap: humans never see or fill these fields.
+       "website" is checked by contact.php; "botcheck" is Web3Forms' convention. */}}
   <div class="hp-field" aria-hidden="true">
     <label for="cf-website">Leave this field empty</label>
     <input type="text" id="cf-website" name="website" tabindex="-1" autocomplete="off">
+    <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off">
   </div>
   <button type="submit" class="btn btn-primary">Send Message</button>
 </form>
