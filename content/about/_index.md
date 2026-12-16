@@ -30,4 +30,4 @@ Our work spans five industries, from our original electronics adhesive clients t
 
 ## Our Facility
 
-Chemica Inc. operates a full-service research and development organic chemistry laboratory and production facility. Whether you need literature research, bench-scale synthesis, or multi-ton production, our team has the experience — and the facility — to carry your project from inception into manufacturing.
+Chemica Inc. operates a full-service research and development organic chemistry laboratory and production facility. Whether you need literature research, bench-scale synthesis, or multi-batch production, our team has the experience — and the facility — to carry your project from inception into manufacturing.

@@ -4,15 +4,15 @@ description: "Full-service organic chemistry R&D laboratory and fine chemical ma
 
 hero:
   eyebrow: "Fine Chemicals — Established 1982"
-  heading: "From Research to Multi-Ton Production"
-  sub: "Chemica Inc. is a full-service organic chemistry R&D laboratory and production facility. We carry specialty chemistry from literature research through process development to bench-scale or multi-ton manufacturing."
+  heading: "From Research to Production, for Over 50 Years"
+  sub: "Chemica Inc. is a full-service organic chemistry R&D laboratory and production facility. We carry specialty chemistry from literature research through process development to bench-scale or multi-batch production."
 
 stats:
   - number: "50+"
     label: "Years of Experience"
   - number: "FDA/DEA"
     label: "Certified Facility"
-  - number: "Bench to Multi-Ton"
+  - number: "Bench to Multi-Batch"
     label: "Scalable Production"
 
 industries:
@@ -31,7 +31,7 @@ capabilities:
   - title: "Research & Development"
     text: "Comprehensive R&D from literature research to process development."
   - title: "Chemical Synthesis"
-    text: "Organic synthesis from milligram to multi-ton scales."
+    text: "Organic synthesis from milligram research quantities to commercial volume."
   - title: "Process Development"
     text: "Optimization and scale-up from lab bench to commercial production."
   - title: "Analysis & Testing"
