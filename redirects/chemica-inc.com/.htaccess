@@ -1,0 +1,57 @@
+# =============================================================================
+# Chemica Inc. — legacy domain redirects: chemica-inc.com -> chemicainc.com
+# =============================================================================
+# Server-side 301 (Moved Permanently) rules for the OLD domain, served by the
+# legacy LiteSpeed/Turbify host (cpanel235.turbify.biz, 20.102.43.0).
+#
+# The old path list below is the complete Wayback Machine index of
+# chemica-inc.com (captures 2008-12 through 2021-12), cross-checked against
+# live probes of the old host. Every HTML page the old site ever served is
+# mapped to its closest page on the new site. See README.md in this folder
+# for deployment steps.
+#
+# Patterns are .htaccess (per-directory) context: NO leading slash.
+# [NC] = case-insensitive (legacy links appear in mixed case in the wild).
+
+RewriteEngine On
+
+# --- Home ---------------------------------------------------------------------
+RewriteRule ^$                https://chemicainc.com/ [R=301,L]
+RewriteRule ^index\.html$     https://chemicainc.com/ [R=301,L,NC]
+
+# --- About ----------------------------------------------------------------------
+RewriteRule ^aboutus\.html$   https://chemicainc.com/about/ [R=301,L,NC]
+
+# --- Contact --------------------------------------------------------------------
+RewriteRule ^contactus\.html$     https://chemicainc.com/contact/ [R=301,L,NC]
+RewriteRule ^page_contact\.html$  https://chemicainc.com/contact/ [R=301,L,NC]
+
+# --- Services (incl. capabilities / process development / literature searches) ---
+RewriteRule ^services\.html$                 https://chemicainc.com/services/ [R=301,L,NC]
+RewriteRule ^page_services\.html$            https://chemicainc.com/services/ [R=301,L,NC]
+RewriteRule ^page_capabilities\.html$        https://chemicainc.com/services/ [R=301,L,NC]
+RewriteRule ^page_process_development\.html$ https://chemicainc.com/services/ [R=301,L,NC]
+RewriteRule ^page_lit_searches\.html$        https://chemicainc.com/services/ [R=301,L,NC]
+
+# --- Deferred to homepage catch-all: product-area pages and jobs ----------------
+# These old paths intentionally have NO explicit rule — they fall through to the
+# homepage catch-all at the bottom of this file:
+#   products, page_product_catagories, page_specialtylist, specchems, Indchems,
+#   dietings, parmaapis, page_pharmaapi, pharmaints,
+#   page_pharmaintermediates, pheroms, page_pheromones, uvabs,
+#   page_uvabsorbers  (all .html)   and   jobs
+# Reason (decided 2026-12-17): the new site has no product-list or careers
+# content, and the stale Feb 2015 job posting must not be perpetuated. Product
+# content is planned (new collaborator); when real product pages ship, add
+# explicit rules for these paths pointing at their new targets.
+
+# --- Crawler files -----------------------------------------------------------------
+RewriteRule ^robots\.txt$          https://chemicainc.com/robots.txt  [R=301,L]
+RewriteRule ^sitemap\.xml$         https://chemicainc.com/sitemap.xml [R=301,L]
+RewriteRule ^favicon\.ico$         https://chemicainc.com/images/favicon.svg [R=301,L,NC]
+
+# --- Catch-all -----------------------------------------------------------------------
+# Anything else (old clipart/, sitebuilder/, images/, unknown paths) goes to the
+# new homepage. This replaces the old host's current path-preserving catch-all,
+# which 404s on the new site for most legacy paths.
+RewriteRule ^.*$                   https://chemicainc.com/ [R=301,L]
