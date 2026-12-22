@@ -33,8 +33,8 @@ Our work spans pharmaceuticals and their intermediates, nutritional dietary ingr
 
 Representative products we manufacture and supply:
 
-- **CAAM** — a catalyst product developed by Chemica
-- **BIPA** — N-Benzyl-N-isopropylacrylamine
+- **CAAM** 
+- **BIPA** 
 - **UV absorbers**
-- **Resin** — adhesive
+- **Resin** 
 - **Yellow Dye**
