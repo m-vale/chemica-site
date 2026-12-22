@@ -26,3 +26,15 @@ We specialize in taking projects from inception into manufacturing, carrying the
 ## Analysis & Testing
 
 Analytical support for process and product characterization, including HPLC, GC, TLC, and FTIR.
+
+## Product Areas
+
+Our work spans pharmaceuticals and their intermediates, nutritional dietary ingredients, medical device chemicals, insect pheromones, photo chemicals, specialty monomers, polymers, resins, and catalysts.
+
+Representative products we manufacture and supply:
+
+- **CAAM** — a catalyst product developed by Chemica
+- **BIPA** — N-Benzyl-N-isopropylacrylamine
+- **UV absorbers**
+- **Resin** — adhesive
+- **Yellow Dye**
