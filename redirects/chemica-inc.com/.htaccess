@@ -1,14 +1,18 @@
 # =============================================================================
 # Chemica Inc. — legacy domain redirects: chemica-inc.com -> chemicainc.com
 # =============================================================================
-# Server-side 301 (Moved Permanently) rules for the OLD domain, served by the
-# legacy LiteSpeed/Turbify host (cpanel235.turbify.biz, 20.102.43.0).
+# OPTIONAL UPGRADE PATH (not currently deployed). The live setup is:
+#   - old host: cPanel wildcard 301, path-preserving (configured in Turbify UI)
+#   - new site: redirect stub pages at the old paths (see make-stubs.py and
+#     README.md in this folder)
+# This .htaccess replaces that chain with single-hop server-side 301s IF root
+# or vhost access to the old host is ever obtained. Deploy it to the old
+# domain's document root AFTER removing the cPanel wildcard redirect
+# (vhost-level rules run BEFORE .htaccess and would short-circuit these).
 #
 # The old path list below is the complete Wayback Machine index of
 # chemica-inc.com (captures 2008-12 through 2021-12), cross-checked against
-# live probes of the old host. Every HTML page the old site ever served is
-# mapped to its closest page on the new site. See README.md in this folder
-# for deployment steps.
+# live probes of the old host. See README.md in this folder.
 #
 # Patterns are .htaccess (per-directory) context: NO leading slash.
 # [NC] = case-insensitive (legacy links appear in mixed case in the wild).
