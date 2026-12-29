@@ -33,8 +33,7 @@ Our work spans pharmaceuticals and their intermediates, nutritional dietary ingr
 
 Representative products we manufacture and supply:
 
-- **CAAM** 
-- **BIPA** 
-- **UV absorbers**
-- **Resin** 
-- **Yellow Dye**
+- **Laboratory Catalyst**
+- **UV Absorbers**
+- **Resin**
+- **Yellow Dyes**
